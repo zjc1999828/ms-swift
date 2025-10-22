@@ -4,6 +4,7 @@ def infer_hf():
     from modelscope import snapshot_download
     model_dir = snapshot_download('Qwen/Qwen2.5-7B-Instruct')
     adapter_dir = snapshot_download('swift/test_lora')
+    # ZJC
     model = AutoModelForCausalLM.from_pretrained(
         model_dir, torch_dtype='auto', device_map='auto', trust_remote_code=True)
     model = PeftModel.from_pretrained(model, adapter_dir)
